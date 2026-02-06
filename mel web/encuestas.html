@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta de tu web</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#f4f3ef;
+    --accent:#9fb3a2;
+    --accent-dark:#7f9a8a;
+    --text:#2f3e35;
+    --white:#ffffff;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+}
+
+.container{
+    max-width:800px;
+    margin:0 auto;
+    padding:40px 24px 80px;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:2.2rem;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.intro{
+    text-align:center;
+    font-size:.95rem;
+    color:#5a6b61;
+    margin-bottom:50px;
+}
+
+.section{
+    background:var(--white);
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:30px;
+    border:1px solid rgba(0,0,0,.06);
+}
+
+.section h2{
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem;
+    margin-bottom:10px;
+}
+
+.section .why{
+    font-size:.8rem;
+    color:#6b7b72;
+    margin-bottom:20px;
+}
+
+label{
+    font-size:.85rem;
+    display:block;
+    margin-bottom:6px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid rgba(0,0,0,.15);
+    margin-bottom:18px;
+    font-family:'Inter',sans-serif;
+    font-size:.85rem;
+    background:#fafafa;
+}
+
+textarea{
+    resize:vertical;
+    min-height:90px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border-radius:40px;
+    border:none;
+    background:var(--accent-dark);
+    color:white;
+    font-size:.85rem;
+    cursor:pointer;
+}
+
+button:hover{
+    background:var(--text);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1> Primer paso de tu web</h1>
+    <p class="intro">
+        Este formulario me ayuda a entender tu proyecto antes de hablar.
+        No hay respuestas correctas o incorrectas: cuanto más sincero seas, mejor será el resultado.
+    </p>
+
+<form onsubmit="sendMail(); return false;">
+
+<!-- 1 -->
+<div class="section">
+<h2>1. Sobre tu proyecto</h2>
+<p class="why">Estas preguntas me ayudan a entender qué estás construyendo y para quién.</p>
+
+<label>¿A qué se dedica tu negocio o proyecto?</label>
+<textarea id="negocio"></textarea>
+
+<label>¿Qué problema resolvés para tus clientes?</label>
+<textarea id="problema"></textarea>
+
+<label>¿Quién es tu cliente ideal?</label>
+<textarea id="cliente"></textarea>
+
+<label>¿Qué te diferencia de tu competencia?</label>
+<textarea id="diferencial"></textarea>
+</div>
+
+<!-- 2 -->
+<div class="section">
+<h2>2. Objetivo de la web</h2>
+<p class="why">Una web tiene que cumplir un propósito claro, no solo verse bien.</p>
+
+<label>¿Para qué necesitás la web?</label>
+<select id="objetivo">
+<option>Mostrar servicios</option>
+<option>Conseguir contactos</option>
+<option>Vender</option>
+<option>Posicionarme como marca</option>
+<option>Otro</option>
+</select>
+
+<label>¿Qué acción querés que haga el usuario?</label>
+<textarea id="accion"></textarea>
+
+<label>¿Cómo sabrías que la web fue un éxito?</label>
+<textarea id="exito"></textarea>
+</div>
+
+<!-- 3 -->
+<div class="section">
+<h2>3. Contenido</h2>
+<p class="why">Definir el contenido permite organizar tiempos y estructura.</p>
+
+<label>¿Ya tenés textos o hay que crearlos?</label>
+<input id="textos">
+
+<label>¿Tenés logo o imágenes?</label>
+<input id="identidad">
+
+<label>¿Qué secciones creés que debería tener?</label>
+<textarea id="secciones"></textarea>
+
+<label>¿Querés mostrar trabajos o proyectos?</label>
+<input id="proyectos">
+</div>
+
+<!-- 4 -->
+<div class="section">
+<h2>4. Diseño y estilo</h2>
+<p class="why">No busco que diseñes, sino que transmitas sensaciones.</p>
+
+<label>¿Hay alguna web que te guste? ¿Por qué?</label>
+<textarea id="referencias"></textarea>
+
+<label>¿Qué NO te gusta en una web?</label>
+<textarea id="nogusta"></textarea>
+
+<label>¿Qué estilo preferís?</label>
+<input id="estilo">
+
+<label>¿Colores o tipografías a usar o evitar?</label>
+<textarea id="colores"></textarea>
+</div>
+
+<!-- 5 -->
+<div class="section">
+<h2>5. Funcionalidades</h2>
+<p class="why">Esto define el alcance técnico del proyecto.</p>
+
+<label>¿Necesitás formularios o integraciones?</label>
+<textarea id="funciones"></textarea>
+
+<label>¿La web debe ser editable luego?</label>
+<input id="editable">
+
+<label>¿Algo que sí o sí deba hacer la web?</label>
+<textarea id="obligatorio"></textarea>
+</div>
+
+<!-- 6 -->
+<div class="section">
+<h2>6. Técnica y publicación</h2>
+<p class="why">Ayuda a evitar malentendidos técnicos.</p>
+
+<label>¿Tenés dominio y hosting?</label>
+<input id="hosting">
+
+<label>¿Web estática o con backend?</label>
+<input id="tipo">
+
+<label>¿La vas a actualizar seguido?</label>
+<input id="actualizacion">
+</div>
+
+<!-- 7 -->
+<div class="section">
+<h2>7. Plazos y presupuesto</h2>
+<p class="why">La claridad es parte del profesionalismo.</p>
+
+<label>¿Para cuándo necesitás la web?</label>
+<input id="plazo">
+
+<label>¿Fecha flexible o fija?</label>
+<input id="fecha">
+
+<label>¿Tenés un presupuesto estimado?</label>
+<input id="presupuesto">
+</div>
+
+<!-- 8 -->
+<div class="section">
+<h2>8. Futuro</h2>
+<p class="why">Pensar a largo plazo permite construir mejor.</p>
+
+<label>¿Necesitás mantenimiento?</label>
+<input id="mantenimiento">
+
+<label>¿Pensás escalar la web?</label>
+<textarea id="escalar"></textarea>
+
+<label>¿Hay algo importante que no te pregunté?</label>
+<textarea id="extra"></textarea>
+</div>
+
+<button type="submit">Enviar respuestas</button>
+
+</form>
+</div>
+
+<script>
+function sendMail(){
+
+    const mensaje = `
+Hola Melina 👋  
+Te envío el brief de mi proyecto web:
+
+— PROYECTO —
+${negocio.value}
+
+— PROBLEMA QUE RESUELVO —
+${problema.value}
+
+— CLIENTE IDEAL —
+${cliente.value}
+
+— DIFERENCIAL —
+${diferencial.value}
+
+— OBJETIVO DE LA WEB —
+${objetivo.value}
+
+— ACCIÓN DEL USUARIO —
+${accion.value}
+
+— CUÁNDO SERÍA UN ÉXITO —
+${exito.value}
+
+— CONTENIDO —
+Textos: ${textos.value}
+Identidad visual: ${identidad.value}
+Secciones: ${secciones.value}
+Proyectos: ${proyectos.value}
+
+— DISEÑO —
+Referencias: ${referencias.value}
+Qué no me gusta: ${nogusta.value}
+Estilo: ${estilo.value}
+Colores / tipografías: ${colores.value}
+
+— FUNCIONALIDADES —
+${funciones.value}
+Editable: ${editable.value}
+Imprescindible: ${obligatorio.value}
+
+— PARTE TÉCNICA —
+Hosting / dominio: ${hosting.value}
+Tipo de web: ${tipo.value}
+Actualización: ${actualizacion.value}
+
+— PLAZOS Y PRESUPUESTO —
+Plazo: ${plazo.value}
+Fecha: ${fecha.value}
+Presupuesto: ${presupuesto.value}
+
+— FUTURO —
+Mantenimiento: ${mantenimiento.value}
+Escalar: ${escalar.value}
+
+— EXTRA —
+${extra.value}
+`;
+
+    const telefono = "5491157461066"; // TU WhatsApp
+    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
